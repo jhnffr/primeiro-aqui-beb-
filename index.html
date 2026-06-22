@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entre Setembro e o Infinito</title>
+    <!-- Correção na fonte Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary-color: #7d5ba6; 
+            --secondary-color: #ff99cc; 
+            --purple-heart: #a385bd;
+            --text-color: #4a4a4a; 
+            --bg-color: #fff5f8; 
+        }
+
+        body, html { 
+            margin: 0; padding: 0; height: 100%; 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            overflow: hidden; 
+            position: relative; 
+        }
+
+        /* Fundo com elementos flutuantes */
+        .hearts-bg { 
+            position: absolute; top: 0; left: 0; 
+            width: 100%; height: 100%; z-index: -1; 
+            overflow: hidden; 
+        }
+
+        .float-element { 
+            position: absolute; 
+            opacity: 0; 
+            animation: floatUp 10s infinite linear; 
+            user-select: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container { 
+            display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; 
+            height: 100%; text-align: center; padding: 20px; 
+        }
+
+        .scene { display: none; max-width: 600px; width: 100%; }
+        .scene.active { display: flex; flex-direction: column; align-items: center; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3rem; color: var(--primary-color); margin-bottom: 20px; }
+        p { font-size: 1.2rem; line-height: 1.6; margin-bottom: 20px; min-height: 1.6em; }
+
+        .btn { 
+            background-color: var(--primary-color); 
+            color: white; border: none; 
+            padding: 12px 30px; font-size: 1rem; 
+            border-radius: 25px; cursor: pointer; 
+            transition: all 0.3s; font-weight: 600; 
+            opacity: 0; visibility: hidden; /* Começa escondido */
+            margin-top: 20px;
+        }
+
+        .btn.show { opacity: 1; visibility: visible; animation: fadeIn 1s forwards; }
+        .btn:hover { background-color: #6a4a8d; transform: scale(1.05); }
+
+        .chat-bubble { 
+            background: white; padding: 15px 25px; 
+            border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            margin: 10px 0; display: inline-block; 
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .drive-box { 
+            border: 2px dashed var(--primary-color); 
+            padding: 20px; border-radius: 15px; 
+            background: rgba(255, 255, 255, 0.5); margin: 20px 0; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="hearts-bg" id="hearts-bg"></div>
+
+<div class="container">
+    <!-- Cena 0 -->
+    <div class="scene active" id="scene-0">
+        <h1 class="typewriter" data-text="Feliz aniversário, meu amor."></h1>
+        <p class="typewriter" data-text="Hoje você completa o tão esperado 18 anos."></p>
+        <button class="btn" onclick="nextScene(1)">Continuar...</button>
+    </div>
+
+    <!-- Cena 1 -->
+    <div class="scene" id="scene-1">
+        <p class="typewriter" data-text="E eu poderia simplesmente te dar um presente."></p>
+        <p class="typewriter" data-text="Mas acho que você já percebeu..."></p>
+        <p class="typewriter" data-text="que você merece que as coisas sejam especiais.."></p>
+        <button class="btn" onclick="nextScene(2)">O que será?</button>
+    </div>
+
+    <!-- Outras cenas seguem o mesmo padrão... -->
+    <div class="scene" id="scene-2">
+        <p class="typewriter" data-text="Então, antes do seu presente..."></p>
+        <p class="typewriter" data-text="eu queria te contar uma história."></p>
+        <h1 class="typewriter" data-text="A nossa."></h1>
+        <button class="btn" onclick="nextScene(3)">Era uma vez...</button>
+    </div>
+
+    <div class="scene" id="scene-3">
+        <h1 class="typewriter" data-text="21 de setembro de 2025"></h1>
+        <p class="typewriter" data-text="Tudo começou de um jeito bem aleatório."></p>
+        <p class="typewriter" data-text="Um vídeo. Um aplicativo. Uma conversa."></p>
+        <button class="btn" onclick="nextScene(4)">E então?</button>
+    </div>
+
+    <div class="scene" id="scene-4">
+        <p class="typewriter" data-text="E um garoto que apareceu no meu TikTok."></p>
+        <p class="typewriter" data-text="Naquele momento... eu não fazia ideia do que estava acontecendo."></p>
+        <p class="typewriter" data-text="Nem do quanto você se tornaria importante para mim."></p>
+        <button class="btn" onclick="nextScene(5)">Lembra disso?</button>
+    </div>
+
+    <div class="scene" id="scene-5">
+        <div class="chat-bubble typewriter" data-text='"Isso foi o ChatGPT que escreveu né?"'></div>
+        <p class="typewriter" data-text="KKKKKKKKKKK"></p>
+        <p class="typewriter" data-text="E por algum motivo... você continuou falando comigo mesmo assim."></p>
+        <button class="btn" onclick="nextScene(6)">Ainda bem!</button>
+    </div>
+
+    <div class="scene" id="scene-6">
+        <p class="typewriter" data-text="Desde aquele dia... muita coisa mudou."></p>
+        <p class="typewriter" data-text="Você deixou de ser só Júnior."></p>
+        <h1 class="typewriter" data-text="Virou o meu Júnior, rs. 💜"></h1>
+        <button class="btn" onclick="nextScene(7)">E eu?</button>
+    </div>
+
+    <div class="scene" id="scene-7">
+        <p class="typewriter" data-text="E eu virei sua."></p>
+        <p class="typewriter" data-text="O que mais me fez ficar... não foi só o quanto você era legal."></p>
+        <p class="typewriter" data-text="Foi o jeito que você sempre se importou comigo."></p>
+        <button class="btn" onclick="nextScene(8)">❤</button>
+    </div>
+
+    <div class="scene" id="scene-8">
+        <h1 class="typewriter" data-text="Mais uma coisinha, bebê..."></h1>
+        <div class="drive-box">
+            <p class="typewriter" data-text="Eu preparei um vídeo especial para você."></p>
+            <p class="typewriter" data-text="Dá uma passadinha lá na nossa pasta do drive para assistir!"></p>
+        </div>
+        <p class="typewriter" data-text="Quando terminar de ver, irei te enviar o próximo link, rs"></p>
+    </div>
+</div>
+
+<script>
+    // Função para esperar um tempo (ajuda no efeito de digitação)
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+    // Cria elementos fofos aleatórios no fundo
+    function createFloatingElements() {
+        const bg = document.getElementById('hearts-bg');
+        const icons = ['❤', '💜', '🌸', '✨', '☁️'];
+        
+        setInterval(() => {
+            const element = document.createElement('div');
+            element.className = 'float-element';
+            element.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            element.style.animationDuration = (Math.random() * 5 + 7) + 's';
+            
+            bg.appendChild(element);
+
+            // Remove do site depois que a animação acaba para não travar
+            setTimeout(() => element.remove(), 10000);
+        }, 600);
+    }
+
+    // Função de digitação melhorada e mais lenta
+    async function typeWriter(element, text) {
+        element.innerHTML = '';
+        for (let char of text) {
+            element.innerHTML += char;
+            await sleep(60); // Ajuste aqui para ser mais lento ou mais rápido
+        }
+    }
+
+    // Inicia a cena de forma sequencial
+    async function startScene(sceneId) {
+        const scene = document.getElementById(sceneId);
+        const typewriters = scene.querySelectorAll('.typewriter');
+        const btn = scene.querySelector('.btn');
+
+        // Esconde o botão no início
+        if(btn) btn.classList.remove('show');
+
+        // Digita cada elemento, um após o outro
+        for (let el of typewriters) {
+            const text = el.getAttribute('data-text');
+            await typeWriter(el, text);
+            await sleep(400); // Pequena pausa entre uma frase e outra
+        }
+
+        // Mostra o botão só no final
+        if(btn) btn.classList.add('show');
+    }
+
+    function nextScene(index) {
+        const scenes = document.querySelectorAll('.scene');
+        scenes.forEach(s => s.classList.remove('active'));
+        
+        const next = document.getElementById(`scene-${index}`);
+        if(next) {
+            next.classList.add('active');
+            startScene(`scene-${index}`);
+        }
+    }
+
+    // Inicialização
+    createFloatingElements();
+    startScene('scene-0');
+</script>
+
+</body>
+</html>
